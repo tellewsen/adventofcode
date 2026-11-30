@@ -122,3 +122,9 @@ input
 input.txt
 ex.txt
 example_input*
+
+# Go build output
+/go/aoc
+
+# Puzzle inputs and examples (cached by the Go and Python runners)
+/inputs/
