@@ -36,4 +36,16 @@ def p1(myinput: str):
 
 
 def p2(myinput: str):
-    return None
+    cmds = myinput.strip().replace("[", "").replace("]", "").split(" ")
+    seen = {0}
+    frontier = {0}
+    while frontier:
+        new = set()
+        for a in frontier:
+            for cmd in cmds:
+                r = calc(a, cmd)
+                if r < 10000 and r not in seen:
+                    new.add(r)
+        seen |= new
+        frontier = new
+    return sum(seen)
