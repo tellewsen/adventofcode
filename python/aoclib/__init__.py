@@ -1,5 +1,6 @@
 import os
 import pathlib
+
 import requests
 
 
@@ -13,6 +14,7 @@ def download_input(year, day) -> str:
 
 def get_input(inputs_dir: pathlib.Path, year: str, day: str) -> str:
     filepath = pathlib.Path(inputs_dir) / pathlib.Path(year, f"{day}.txt")
+    filepath.parent.mkdir(parents=True, exist_ok=True)
     try:
         with open(filepath, "r") as f:
             return f.read()
